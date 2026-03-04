@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Design Concept — SAP Cloud ERP Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKEN SYSTEM
+   Colors sourced from dataunit.ch:
+   - Navy  #0f2044 (primary brand dark)
+   - Blue  #1a3a6e (mid-brand)
+   - Orange #e8601c (primary CTA accent)
+   - Orange-light #ff7a35 (hover states)
+   ═══════════════════════════════════════ */
+:root {
+  /* dataunit.ch brand colors */
+  --navy:       #0f2044;
+  --navy-mid:   #1a3a6e;
+  --navy-light: #243f74;
+  --orange:     #e8601c;
+  --orange-hot: #ff7a35;
+  --orange-pale:#fff0e8;
+
+  /* Chromatic extensions for creative energy */
+  --sky:        #2196f3;
+  --sky-pale:   #e3f2fd;
+  --lime:       #b4e040;
+  --teal:       #00bfa5;
+  --cream:      #faf8f4;
+  --white:      #ffffff;
+  --ink:        #0d1829;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'Barlow', sans-serif;
+
+  /* Spacing */
+  --max: 1280px;
+  --pad: 72px;
+  --r:   14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── Helpers ─────────────────────────── */
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+.section-h {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.01em;
+}
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 72px;
+  background: rgba(15,32,68,.97);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav-inner {
+  width: 100%; max-width: var(--max);
+  margin: 0 auto; padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -.02em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links {
+  display: flex; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-btn {
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.nav-btn:hover { background: var(--orange-hot); transform: translateY(-1px); }
+
+/* ── HERO ────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  overflow: hidden;
+}
+
+/* Diagonal orange stripe */
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -10%; right: -8%;
+  width: 55%;
+  height: 130%;
+  background: linear-gradient(155deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+  clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+/* Orange accent slash */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 42%;
+  width: 6px; height: 100%;
+  background: linear-gradient(180deg, var(--orange) 0%, transparent 100%);
+  opacity: .5;
+}
+
+/* Floating dot grid */
+.hero-dots {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 100px var(--pad) 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-left {}
+
+.hero-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(232,96,28,.15);
+  border: 1px solid rgba(232,96,28,.35);
+  border-radius: 100px;
+  padding: 7px 16px 7px 10px;
+  margin-bottom: 36px;
+  font-size: 12px;
+  color: var(--orange-hot);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  animation: fadeUp .6s ease both;
+}
+.award-star {
+  width: 24px; height: 24px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(64px, 7.5vw, 108px);
+  line-height: .92;
+  letter-spacing: -.02em;
+  color: var(--white);
+  margin-bottom: 30px;
+  animation: fadeUp .7s .08s ease both;
+}
+.hero-h1 .line-orange { color: var(--orange); }
+.hero-h1 .line-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,.3);
+}
+
+.hero-p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.6);
+  max-width: 460px;
+  margin-bottom: 44px;
+  animation: fadeUp .7s .16s ease both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeUp .7s .24s ease both;
+}
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 16px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 8px 28px rgba(232,96,28,.4);
+}
+.btn-fill:hover { background: var(--orange-hot); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(232,96,28,.5); }
+.btn-line {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: rgba(255,255,255,.8);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2);
+  transition: border-color .2s, color .2s;
+}
+.btn-line:hover { border-color: rgba(255,255,255,.5); color: var(--white); }
+
+/* Hero right: stat panel */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeUp .8s .3s ease both;
+}
+.stat-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r);
+  padding: 28px 30px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  backdrop-filter: blur(8px);
+  transition: background .2s, border-color .2s;
+}
+.stat-card:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.stat-card:nth-child(1)::before { background: var(--orange); }
+.stat-card:nth-child(2)::before { background: var(--lime); }
+.stat-card:nth-child(3)::before { background: var(--teal); }
+.stat-card:nth-child(4)::before { background: var(--sky); }
+.stat-icon {
+  font-size: 30px;
+  width: 54px; height: 54px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--white);
+}
+.stat-card:nth-child(1) .stat-num { color: var(--orange-hot); }
+.stat-card:nth-child(2) .stat-num { color: var(--lime); }
+.stat-card:nth-child(3) .stat-num { color: var(--teal); }
+.stat-card:nth-child(4) .stat-num { color: var(--sky); }
+.stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,.5);
+  font-weight: 400;
+  margin-top: 3px;
+  letter-spacing: .02em;
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,.3);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  z-index: 3;
+  animation: fadeUp 1s .6s ease both;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(180deg, var(--orange), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* ── TICKER ──────────────────────────── */
+.ticker {
+  background: var(--orange);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker 22s linear infinite;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(15,32,68,.8);
+}
+.ticker-sep {
+  width: 5px; height: 5px;
+  background: rgba(15,32,68,.4);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+@keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+/* ── INTRO / ABOUT ───────────────────── */
+#about {
+  padding: 120px 0;
+  background: var(--cream);
+  position: relative;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-text .section-h {
+  font-size: clamp(44px, 5vw, 72px);
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+.about-text .section-h span { color: var(--orange); }
+.about-text p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #4a5568;
+  margin-bottom: 36px;
+}
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  border-radius: 100px;
+}
+.badge.orange { background: var(--orange); }
+.badge.outline { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+
+/* About visual: big number collage */
+.about-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.av-cell {
+  border-radius: var(--r);
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 170px;
+  position: relative;
+  overflow: hidden;
+}
+.av-cell:nth-child(1) { background: var(--navy); color: var(--white); }
+.av-cell:nth-child(2) { background: var(--orange); color: var(--white); }
+.av-cell:nth-child(3) { background: var(--lime); color: var(--ink); }
+.av-cell:nth-child(4) { background: var(--navy-mid); color: var(--white); }
+.av-cell:nth-child(1):hover { background: var(--navy-light); }
+.av-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.av-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .75;
+  margin-top: 6px;
+}
+.av-cell::after {
+  content: attr(data-num);
+  position: absolute;
+  top: -10px; right: -5px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 100px;
+  opacity: .06;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+/* Span cell */
+.av-cell--wide {
+  grid-column: span 2;
+  min-height: 100px;
+  background: var(--cream);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 26px;
+}
+.av-cell--wide .av-num { font-size: 36px; }
+
+/* ── SOLUTIONS ───────────────────────── */
+#solutions {
+  padding: 120px 0;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+#solutions::before {
+  content: '';
+  position: absolute;
+  bottom: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,96,28,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.solutions-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.solutions-header .section-h {
+  font-size: clamp(40px, 4.5vw, 64px);
+  color: var(--white);
+}
+.solutions-header .section-h span { color: var(--orange); }
+.solutions-header p { color: rgba(255,255,255,.5); font-size: 16px; line-height: 1.75; }
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+/* Featured solution — spans 2 cols */
+.sol-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .25s, background .25s, transform .2s;
+}
+.sol-card:hover { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.07); transform: translateY(-3px); }
+
+.sol-card--hero {
+  grid-column: span 2;
+  background: linear-gradient(135deg, rgba(232,96,28,.18) 0%, rgba(26,58,110,.6) 100%);
+  border-color: rgba(232,96,28,.3);
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.sol-card--hero:hover { border-color: rgba(232,96,28,.55); }
+
+.sol-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 22px;
+  flex-shrink: 0;
+}
+.sol-card:nth-child(1) .sol-icon { background: rgba(232,96,28,.2); }
+.sol-card:nth-child(2) .sol-icon { background: rgba(180,224,64,.15); }
+.sol-card:nth-child(3) .sol-icon { background: rgba(0,191,165,.15); }
+.sol-card:nth-child(4) .sol-icon { background: rgba(33,150,243,.15); }
+.sol-card:nth-child(5) .sol-icon { background: rgba(232,96,28,.15); }
+
+.sol-tag {
+  display: inline-block;
+  background: rgba(232,96,28,.2);
+  color: var(--orange-hot);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(232,96,28,.3);
+  margin-bottom: 16px;
+}
+.sol-tag.teal { background: rgba(0,191,165,.15); color: var(--teal); border-color: rgba(0,191,165,.25); }
+.sol-tag.lime { background: rgba(180,224,64,.12); color: var(--lime); border-color: rgba(180,224,64,.25); }
+.sol-tag.sky { background: rgba(33,150,243,.15); color: #64b5f6; border-color: rgba(33,150,243,.25); }
+
+.sol-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: -.01em;
+  margin-bottom: 12px;
+}
+.sol-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,.5);
+  line-height: 1.7;
+}
+.sol-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--orange-hot);
+  text-decoration: none;
+}
+
+/* Fake chart bars in hero card */
+.sol-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 90px;
+  flex-shrink: 0;
+}
+.sol-bar {
+  width: 20px;
+  border-radius: 4px 4px 0 0;
+  background: rgba(232,96,28,.3);
+  transition: height .3s;
+}
+.sol-bar.hi { background: var(--orange); }
+
+/* ── INDUSTRIES ──────────────────────── */
+#industries {
+  padding: 120px 0;
+  background: var(--white);
+}
+.ind-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+  gap: 32px;
+}
+.ind-header .section-h { font-size: clamp(36px, 4vw, 58px); color: var(--navy); }
+.ind-header .section-h span { color: var(--orange); }
+.ind-header a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.ind-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  position: relative;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  cursor: pointer;
+  transition: transform .25s;
+  border: 1px solid rgba(0,0,0,.07);
+}
+.ind-card:hover { transform: translateY(-4px); }
+.ind-card:nth-child(1) { background: linear-gradient(145deg, #0f2044, #1a3a6e); }
+.ind-card:nth-child(2) { background: linear-gradient(145deg, #1a1a1a, #2d2d2d); }
+.ind-card:nth-child(3) { background: linear-gradient(145deg, #e8601c, #c94d0e); }
+.ind-card:nth-child(4) { background: linear-gradient(145deg, #00695c, #00897b); }
+.ind-card:nth-child(5) { background: linear-gradient(145deg, #1565c0, #1976d2); }
+.ind-card:nth-child(6) { background: linear-gradient(145deg, #6a1b9a, #8e24aa); }
+.ind-card:nth-child(7) { background: linear-gradient(145deg, #bf360c, #e64a19); }
+.ind-card:nth-child(8) { background: linear-gradient(145deg, #004d40, #00695c); }
+
+.ind-icon { font-size: 32px; margin-bottom: 16px; }
+.ind-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--white);
+  letter-spacing: -.01em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.ind-count {
+  font-size: 12px;
+  color: rgba(255,255,255,.5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+/* Large featured industry card */
+.ind-card--lg {
+  grid-column: span 2;
+  min-height: 300px;
+}
+
+/* ── HOW WE WORK ─────────────────────── */
+#process {
+  padding: 120px 0;
+  background: var(--cream);
+  position: relative;
+}
+.process-wrap {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.process-left .section-h { font-size: clamp(40px,4.5vw,60px); color: var(--navy); margin-bottom: 20px; }
+.process-left .section-h span { color: var(--orange); }
+.process-left p { color: #4a5568; font-size: 16px; line-height: 1.75; margin-bottom: 32px; }
+
+.process-steps { display: flex; flex-direction: column; gap: 2px; }
+.p-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .2s;
+  position: relative;
+}
+.p-step:hover { background: rgba(15,32,68,.05); }
+.p-step.active { background: var(--navy); }
+
+.p-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 48px;
+  line-height: 1;
+  color: rgba(15,32,68,.12);
+  flex-shrink: 0;
+  transition: color .2s;
+  min-width: 52px;
+}
+.p-step.active .p-num { color: var(--orange); }
+.p-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: -.01em;
+  transition: color .2s;
+}
+.p-step.active .p-title { color: var(--white); }
+.p-desc {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.65;
+  transition: color .2s;
+}
+.p-step.active .p-desc { color: rgba(255,255,255,.6); }
+/* Active marker */
+.p-step.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--orange);
+  border-radius: 4px 0 0 4px;
+}
+
+/* ── CASE STUDIES ────────────────────── */
+#cases {
+  padding: 120px 0;
+  background: var(--navy);
+  overflow: hidden;
+}
+.cases-header { margin-bottom: 52px; }
+.cases-header .section-h { font-size: clamp(40px,4.5vw,64px); color: var(--white); }
+.cases-header .section-h span { color: var(--orange); }
+
+/* Horizontal scroll row for nadlo.ch-style projects */
+.cases-scroll {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cases-scroll::-webkit-scrollbar { display: none; }
+.case-card {
+  flex-shrink: 0;
+  width: 400px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,.06);
+  transition: transform .25s;
+  cursor: pointer;
+}
+.case-card:hover { transform: translateY(-5px); }
+.case-card:nth-child(1) { background: linear-gradient(160deg, #1a3a6e 0%, #0f2044 100%); border-color: rgba(232,96,28,.2); }
+.case-card:nth-child(2) { background: linear-gradient(160deg, #004d40 0%, #00251a 100%); border-color: rgba(180,224,64,.15); }
+.case-card:nth-child(3) { background: linear-gradient(160deg, #0d47a1 0%, #0a2a6e 100%); border-color: rgba(33,150,243,.2); }
+.case-card:nth-child(4) { background: linear-gradient(160deg, #3e1f00 0%, #1a0d00 100%); border-color: rgba(232,96,28,.3); }
+.case-card:nth-child(5) { background: linear-gradient(160deg, #1a0030 0%, #0d0015 100%); border-color: rgba(180,64,224,.2); }
+
+.case-kicker {
+  position: absolute;
+  top: 26px; left: 32px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 80px;
+  opacity: .06;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--white);
+}
+.case-industry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  padding: 5px 13px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+  margin-bottom: 14px;
+}
+.case-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 10px;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+.case-result {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  color: var(--orange-hot);
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+}
+.case-card:nth-child(2) .case-result { color: var(--lime); }
+.case-card:nth-child(3) .case-result { color: #64b5f6; }
+.case-desc { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+/* Scroll hint arrows */
+.scroll-hint {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  justify-content: flex-end;
+}
+.scroll-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.15);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.6);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.scroll-btn:hover { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+/* ── TESTIMONIALS ────────────────────── */
+#testimonials {
+  padding: 120px 0;
+  background: var(--white);
+}
+.testi-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+.testi-header .section-h { font-size: clamp(36px,4vw,56px); color: var(--navy); }
+.testi-header .section-h span { color: var(--orange); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.testi-card {
+  background: var(--cream);
+  border-radius: var(--r);
+  padding: 34px 30px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.06);
+  transition: border-color .2s, transform .2s;
+}
+.testi-card:hover { border-color: rgba(15,32,68,.12); transform: translateY(-2px); }
+.testi-card:nth-child(1) { background: var(--navy); }
+.testi-card:nth-child(1) .testi-text { color: rgba(255,255,255,.7); }
+.testi-card:nth-child(1) .testi-name { color: var(--white); }
+.testi-card:nth-child(1) .testi-role { color: rgba(255,255,255,.45); }
+.testi-card:nth-child(1) .testi-logo { color: rgba(255,255,255,.2); }
+
+.testi-quote {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1;
+  color: var(--orange);
+  opacity: .3;
+  margin-bottom: -10px;
+}
+.testi-text {
+  font-size: 15px;
+  color: #374151;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+.testi-author { display: flex; align-items: center; gap: 14px; }
+.testi-av {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.testi-card:nth-child(1) .testi-av { background: var(--orange); }
+.testi-card:nth-child(2) .testi-av { background: var(--navy); }
+.testi-card:nth-child(3) .testi-av { background: var(--teal); }
+.testi-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--navy); }
+.testi-role { font-size: 12px; color: #9ca3af; font-weight: 400; }
+.testi-logo {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0,0,0,.07);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.2);
+}
+
+/* ── CTA BANNER ──────────────────────── */
+#cta {
+  padding: 0 0 120px;
+  background: var(--white);
+}
+.cta-box {
+  background: var(--orange);
+  border-radius: 20px;
+  padding: 80px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-box::before {
+  content: 'GO.';
+  position: absolute;
+  right: -20px; bottom: -30px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 260px;
+  line-height: 1;
+  color: rgba(15,32,68,.08);
+  letter-spacing: -.05em;
+  pointer-events: none;
+}
+.cta-left {}
+.cta-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px,4.5vw,66px);
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.cta-sub { font-size: 17px; color: rgba(255,255,255,.75); line-height: 1.65; max-width: 460px; }
+.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--white);
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 18px 36px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: opacity .2s, transform .15s;
+}
+.btn-white:hover { opacity: .92; transform: translateY(-2px); }
+.btn-ghost-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 17px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,.5);
+  transition: border-color .2s;
+}
+.btn-ghost-white:hover { border-color: rgba(255,255,255,.9); }
+
+/* ── FOOTER ──────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 72px 0 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(255,255,255,.4);
+  line-height: 1.7;
+  margin-top: 14px;
+}
+.footer-brand .nav-logo { font-size: 24px; }
+.f-col h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+.f-col ul { list-style: none; }
+.f-col li + li { margin-top: 10px; }
+.f-col a {
+  font-size: 14px;
+  color: rgba(255,255,255,.45);
+  text-decoration: none;
+  transition: color .2s;
+}
+.f-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,.3); }
+.footer-color-bar {
+  display: flex;
+  gap: 0;
+  border-radius: 100px;
+  overflow: hidden;
+  height: 10px;
+  width: 100px;
+}
+.fcb { flex: 1; }
+
+/* ── DESIGN REFERENCE PANEL ──────────── */
+.ref-panel {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 250px;
+  background: rgba(15,32,68,.97);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 18px 20px;
+  z-index: 999;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  font-family: var(--font-body);
+}
+.ref-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ref-title::before { content: '●'; font-size: 8px; }
+.ref-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.ref-bullet {
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.ref-text { font-size: 11.5px; color: rgba(255,255,255,.55); line-height: 1.55; }
+.ref-text strong { color: rgba(255,255,255,.85); }
+.ref-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.swatch { width: 22px; height: 22px; border-radius: 5px; }
+
+/* ── ANIMATIONS ──────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">AGIL<span>.</span>ERP</a>
+    <ul class="nav-links">
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Industries</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#">Academy</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a href="#" class="nav-btn">Free Demo ↗</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-award">
+        <div class="award-star">★</div>
+        Best Cloud ERP Partner Switzerland · SAP MEE Excellence Award
+      </div>
+
+      <h1 class="hero-h1">
+        WE DO<br>
+        <span class="line-orange">CLOUD</span><br>
+        <span class="line-outline">ERP.</span>
+      </h1>
+
+      <p class="hero-p">
+        As a leading SAP Cloud partner in Switzerland, we drive digital innovation for SMEs.
+        From strategy to go-live — with passion, responsibility, and 20+ years of expertise.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#" class="btn-fill">Book a free demo ↗</a>
+        <a href="#" class="btn-line">View case studies</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div>
+          <div class="stat-num">1'000+</div>
+          <div class="stat-label">SAP projects delivered</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years cloud ERP experience</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div>
+          <div class="stat-num">100</div>
+          <div class="stat-label">Expert consultants in CH & DE</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div>
+          <div class="stat-num">#1</div>
+          <div class="stat-label">SAP Cloud Partner Switzerland</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ════════════════════════════════ TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">SAP S/4HANA Cloud<span class="ticker-sep"></span></span>
+    <span class="ticker-item">GROW with SAP<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Swiss Gold Partner<span class="ticker-sep"></span></span>
+    <span class="ticker-item">SAP Business ByDesign<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Digital Transformation<span class="ticker-sep"></span></span>
+    <span class="ticker-item">SAP BTP Innovation<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Cloud ERP Award Winner<span class="ticker-sep"></span></span>
+    <span class="ticker-item">SAP S/4HANA Cloud<span class="ticker-sep"></span></span>
+    <span class="ticker-item">GROW with SAP<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Swiss Gold Partner<span class="ticker-sep"></span></span>
+    <span class="ticker-item">SAP Business ByDesign<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Digital Transformation<span class="ticker-sep"></span></span>
+    <span class="ticker-item">SAP BTP Innovation<span class="ticker-sep"></span></span>
+    <span class="ticker-item">Cloud ERP Award Winner<span class="ticker-sep"></span></span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="eyebrow">Who we are</div>
+        <h2 class="section-h">Your SAP partner<br><span>at eye level.</span></h2>
+        <p>
+          We live agility and innovation — and bring you solutions with passion and responsibility.
+          Our cloud ERP solutions use smart technology to help businesses of all sizes grow,
+          innovate, and optimize time and resources.
+        </p>
+        <p>
+          We are an owner-managed SME ourselves — so we understand your challenges from the inside.
+          Fully committed from strategy to go-live, and always at your side as your company evolves.
+        </p>
+        <div class="about-badges">
+          <span class="badge orange">SAP Gold Partner</span>
+          <span class="badge">15+ Years founded</span>
+          <span class="badge outline">Wallisellen & Bern</span>
+          <span class="badge">100 Employees</span>
+          <span class="badge orange">MEE Excellence Award</span>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="av-cell" data-num="20">
+          <div class="av-num">20+</div>
+          <div class="av-label">Years cloud ERP</div>
+        </div>
+        <div class="av-cell" data-num="1k">
+          <div class="av-num">1k+</div>
+          <div class="av-label">Projects delivered</div>
+        </div>
+        <div class="av-cell" data-num="100">
+          <div class="av-num">100</div>
+          <div class="av-label">Expert team</div>
+        </div>
+        <div class="av-cell" data-num="1">
+          <div class="av-num">#1</div>
+          <div class="av-label">Cloud partner CH</div>
+        </div>
+        <div class="av-cell av-cell--wide" data-num="">
+          <div class="av-num">50+</div>
+          <div class="av-label">Cloud ERP customers incl. BMC Switzerland, Rondo, Optotune</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ SOLUTIONS -->
+<section id="solutions">
+  <div class="container">
+    <div class="solutions-header">
+      <div>
+        <div class="eyebrow" style="color:var(--orange-hot)">Our solutions</div>
+        <h2 class="section-h">Intelligent ERP<br><span>for every stage.</span></h2>
+      </div>
+      <p>Whether you're a startup looking for your first ERP or a mid-market company scaling internationally — we have the right cloud solution for you.</p>
+    </div>
+
+    <div class="solutions-grid">
+      <!-- Featured -->
+      <div class="sol-card sol-card--hero">
+        <div style="flex:1">
+          <div class="sol-tag">Most implemented</div>
+          <div class="sol-icon" style="background:rgba(232,96,28,.2);margin-bottom:16px">🚀</div>
+          <h3 class="sol-title">SAP S/4HANA Cloud<br>Public Edition</h3>
+          <p class="sol-desc">
+            Ready-to-use cloud ERP (SaaS) — the foundation of GROW with SAP.
+            Preconfigured best practice processes, automatic twice-yearly updates,
+            integrated AI. Go-live in weeks, not months.
+          </p>
+          <a href="#" class="sol-link">Explore solution →</a>
+        </div>
+        <div class="sol-bars">
+          <div class="sol-bar" style="height:35%"></div>
+          <div class="sol-bar hi" style="height:55%"></div>
+          <div class="sol-bar" style="height:45%"></div>
+          <div class="sol-bar hi" style="height:70%"></div>
+          <div class="sol-bar" style="height:50%"></div>
+          <div class="sol-bar hi" style="height:85%"></div>
+          <div class="sol-bar" style="height:60%"></div>
+          <div class="sol-bar hi" style="height:100%"></div>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-tag lime">Enterprise-grade</div>
+        <div class="sol-icon">🔒</div>
+        <h3 class="sol-title">SAP S/4HANA Cloud<br>Private Edition</h3>
+        <p class="sol-desc">Customized ERP for companies that need company-specific configurations while still benefiting from cloud innovation.</p>
+        <a href="#" class="sol-link">Learn more →</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-tag teal">SME favourite</div>
+        <div class="sol-icon">📦</div>
+        <h3 class="sol-title">SAP Business<br>ByDesign</h3>
+        <p class="sol-desc">The integrated cloud ERP for Swiss SMEs — modern, mobile, integrated. Quick to implement, simple to run.</p>
+        <a href="#" class="sol-link">Learn more →</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-tag sky">Data & AI</div>
+        <div class="sol-icon">📊</div>
+        <h3 class="sol-title">SAP Datasphere &<br>Analytics</h3>
+        <p class="sol-desc">Seamless access to business-critical data. Signavio process intelligence. LeanIX technology landscape management.</p>
+        <a href="#" class="sol-link">Discover →</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-tag">Integration</div>
+        <div class="sol-icon">🔗</div>
+        <h3 class="sol-title">SAP Business<br>Technology Platform</h3>
+        <p class="sol-desc">Integration, RPA, Blockchain, IoT. Extend your ERP, automate workflows, and connect your entire IT ecosystem.</p>
+        <a href="#" class="sol-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <div class="ind-header">
+      <div>
+        <div class="eyebrow">Industries</div>
+        <h2 class="section-h">Built for <span>your sector.</span></h2>
+      </div>
+      <a href="#">View all industries →</a>
+    </div>
+
+    <div class="ind-grid">
+      <div class="ind-card ind-card--lg">
+        <div class="ind-icon">🏭</div>
+        <div class="ind-name">Manufacturing</div>
+        <div class="ind-count">An ERP that combines production with IT</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🛒</div>
+        <div class="ind-name">Retail & Wholesale</div>
+        <div class="ind-count">250+ references</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">⚗️</div>
+        <div class="ind-name">Life Sciences</div>
+        <div class="ind-count">Compliance-ready</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🔧</div>
+        <div class="ind-name">Professional Services</div>
+        <div class="ind-count">Full project visibility</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🚚</div>
+        <div class="ind-name">Logistics</div>
+        <div class="ind-count">Real-time tracking</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">💻</div>
+        <div class="ind-name">Software & Tech</div>
+        <div class="ind-count">Scale without limits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="process-wrap">
+      <div class="process-left">
+        <div class="eyebrow">How we work</div>
+        <h2 class="section-h">From strategy<br>to <span>go-live.</span></h2>
+        <p>
+          Full commitment at every stage. Our proven methodology is built on over 1,000 successful SAP implementations — always on time, on budget.
+        </p>
+        <a href="#" class="btn-fill" style="margin-top:8px">See our approach ↗</a>
+      </div>
+
+      <div class="process-steps">
+        <div class="p-step active">
+          <div class="p-num">01</div>
+          <div>
+            <div class="p-title">Discovery & Strategy</div>
+            <div class="p-desc">We dive deep into your processes, challenges, and growth goals. Industry expertise means we speak your language from day one.</div>
+          </div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">02</div>
+          <div>
+            <div class="p-title">Solution Design</div>
+            <div class="p-desc">Tailored SAP architecture based on proven best practices. We define the roadmap, scope, and baseline configuration together.</div>
+          </div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">03</div>
+          <div>
+            <div class="p-title">Agile Implementation</div>
+            <div class="p-desc">Fast, iterative go-live sprints with full team enablement. Minimal disruption, maximum momentum. Fixed-price options available.</div>
+          </div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">04</div>
+          <div>
+            <div class="p-title">Grow & Evolve</div>
+            <div class="p-desc">We're your long-term SAP partner. As your business changes, we optimize, expand, and innovate — always at your side.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CASE STUDIES -->
+<section id="cases">
+  <div class="container">
+    <div class="cases-header">
+      <div class="eyebrow" style="color:var(--orange-hot)">Customer success</div>
+      <h2 class="section-h">Real results,<br><span>real impact.</span></h2>
+    </div>
+
+    <div class="cases-scroll">
+      <div class="case-card">
+        <div class="case-kicker">40%</div>
+        <div class="case-industry">🏭 Manufacturing</div>
+        <h3 class="case-title">KRIWAN — Production meets IT</h3>
+        <div class="case-result">40% faster</div>
+        <p class="case-desc">Production planning transformed with SAP S/4HANA Cloud. Real-time visibility across all lines — manual reports eliminated.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-kicker">3×</div>
+        <div class="case-industry">⚗️ Life Sciences</div>
+        <h3 class="case-title">Optotune — GROW with SAP</h3>
+        <div class="case-result">3× scalability</div>
+        <p class="case-desc">International rollout with SAP Business ByDesign. Standardized processes across subsidiaries, with local compliance built in.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-kicker">#1</div>
+        <div class="case-industry">⚽ Sports & Entertainment</div>
+        <h3 class="case-title">FC Basel — SAP in pro football</h3>
+        <div class="case-result">Full transparency</div>
+        <p class="case-desc">SAP S/4HANA Cloud implementation gives FC Basel real-time financial and operational insight across the entire club.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-kicker">9mo</div>
+        <div class="case-industry">🏭 Industrial manufacturing</div>
+        <h3 class="case-title">Rondo — Multi-country rollout</h3>
+        <div class="case-result">9 months</div>
+        <p class="case-desc">From kick-off to go-live across multiple international entities. Standardized ERP. Zero business disruption.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-kicker">AI</div>
+        <div class="case-industry">🤖 AI & Automation</div>
+        <h3 class="case-title">actoVent — AI-driven business model</h3>
+        <div class="case-result">New revenue stream</div>
+        <p class="case-desc">SAP chatbot and BTP integration created a brand-new delivery-tracking service and opened an entirely new market channel.</p>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <button class="scroll-btn">←</button>
+      <button class="scroll-btn">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header">
+      <div>
+        <div class="eyebrow">What clients say</div>
+        <h2 class="section-h">Partners who <span>trust us.</span></h2>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">"We wanted a partner at eye level. Agilita understands our industry from the inside — they're as invested in our success as we are."</p>
+        <div class="testi-author">
+          <div class="testi-av">SF</div>
+          <div>
+            <div class="testi-name">Sandra Fischli</div>
+            <div class="testi-role">CEO, BMC Switzerland AG</div>
+          </div>
+        </div>
+        <div class="testi-logo">BMC Switzerland AG</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">"The go-live was on time, on budget, and the entire team was alongside us every step. We felt like we had a hundred extra colleagues."</p>
+        <div class="testi-author">
+          <div class="testi-av">TN</div>
+          <div>
+            <div class="testi-name">Thomas Neuhaus</div>
+            <div class="testi-role">COO, Rondo AG</div>
+          </div>
+        </div>
+        <div class="testi-logo">Rondo AG</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">"Only if you adapt quickly enough to what digitalization makes possible can you truly offer customers added value. Agilita makes that real."</p>
+        <div class="testi-author">
+          <div class="testi-av">MK</div>
+          <div>
+            <div class="testi-name">Markus Küng</div>
+            <div class="testi-role">Head of IT, Optotune AG</div>
+          </div>
+        </div>
+        <div class="testi-logo">Optotune AG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CTA BANNER -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-left">
+        <h2 class="cta-title">Ready to<br>grow with SAP?</h2>
+        <p class="cta-sub">Book a free 30-minute discovery session. No pressure, no jargon — just clarity on how cloud ERP can transform your business.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn-white">Book free demo ↗</a>
+        <a href="#" class="btn-ghost-white">Talk to an expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">AGIL<span>.</span>ERP</div>
+        <p>Leading SAP Cloud ERP partner in Switzerland. Over 20 years of digital transformation expertise — from strategy to go-live.</p>
+      </div>
+      <div class="f-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#">SAP S/4HANA Cloud Public</a></li>
+          <li><a href="#">SAP S/4HANA Cloud Private</a></li>
+          <li><a href="#">SAP Business ByDesign</a></li>
+          <li><a href="#">SAP Datasphere</a></li>
+          <li><a href="#">SAP BTP</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Industries</h5>
+        <ul>
+          <li><a href="#">Manufacturing</a></li>
+          <li><a href="#">Retail & Wholesale</a></li>
+          <li><a href="#">Life Sciences</a></li>
+          <li><a href="#">Professional Services</a></li>
+          <li><a href="#">Logistics</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Agilita</a></li>
+          <li><a href="#">Awards & Recognition</a></li>
+          <li><a href="#">AGILITA Academy</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AGIL.ERP AG · Wallisellen, Switzerland · All rights reserved</p>
+      <div class="footer-color-bar">
+        <div class="fcb" style="background:#0f2044"></div>
+        <div class="fcb" style="background:#1a3a6e"></div>
+        <div class="fcb" style="background:#e8601c"></div>
+        <div class="fcb" style="background:#b4e040"></div>
+        <div class="fcb" style="background:#00bfa5"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════ DESIGN REFERENCE PANEL -->
+<div class="ref-panel">
+  <div class="ref-title">Design Concept Map</div>
+
+  <div class="ref-item">
+    <div class="ref-bullet" style="background:#e8601c"></div>
+    <div class="ref-text"><strong>Colors → dataunit.ch</strong><br>Navy #0f2044 + Orange #e8601c — exact brand colors extracted from dataunit.ch</div>
+  </div>
+
+  <div class="ref-item">
+    <div class="ref-bullet" style="background:#b4e040"></div>
+    <div class="ref-text"><strong>Content → agilita.ch</strong><br>SAP Cloud partner, S/4HANA, ByDesign, GROW with SAP, 1000+ projects, Gold Partner, Academy, awards, real clients</div>
+  </div>
+
+  <div class="ref-item">
+    <div class="ref-bullet" style="background:#00bfa5"></div>
+    <div class="ref-text"><strong>Style → nadlo.ch</strong><br>Dark hero sections, full-bleed cards, horizontal scroll projects, big type, diagonal cuts, ticker strip</div>
+  </div>
+
+  <div class="ref-item">
+    <div class="ref-bullet" style="background:#ffffff"></div>
+    <div class="ref-text"><strong>Typography</strong><br>Barlow Condensed 900 (display) + Barlow 400 (body) — punchy Swiss industrial feel</div>
+  </div>
+
+  <div class="ref-swatches">
+    <div class="swatch" style="background:#0f2044" title="Navy"></div>
+    <div class="swatch" style="background:#1a3a6e" title="Navy mid"></div>
+    <div class="swatch" style="background:#e8601c" title="Orange"></div>
+    <div class="swatch" style="background:#ff7a35" title="Orange hot"></div>
+    <div class="swatch" style="background:#b4e040" title="Lime"></div>
+    <div class="swatch" style="background:#00bfa5" title="Teal"></div>
+  </div>
+</div>
+
+<script>
+// Process step toggle
+document.querySelectorAll('.p-step').forEach(step => {
+  step.addEventListener('click', () => {
+    document.querySelectorAll('.p-step').forEach(s => s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+
+// Case card scroll
+const scroll = document.querySelector('.cases-scroll');
+document.querySelectorAll('.scroll-btn').forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    scroll.scrollBy({ left: i === 0 ? -420 : 420, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
